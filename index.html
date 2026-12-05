@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b16">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Para ti</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Definiciones reutilizables de las flores -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="rojo" cx="50%" cy="85%" r="90%">
+        <stop offset="0" stop-color="#5c0717"/>
+        <stop offset=".6" stop-color="#c3173a"/>
+        <stop offset="1" stop-color="#ff6b84"/>
+      </radialGradient>
+      <radialGradient id="azul" cx="50%" cy="85%" r="90%">
+        <stop offset="0" stop-color="#0b1654"/>
+        <stop offset=".6" stop-color="#2748c9"/>
+        <stop offset="1" stop-color="#7fa2ff"/>
+      </radialGradient>
+      <path id="petalo" d="M0 0C-18-10-34-34-22-50C-14-60-4-54 0-48C4-54 14-60 22-50C34-34 18-10 0 0Z"/>
+      <g id="corola">
+        <use href="#petalo"/>
+        <use href="#petalo" transform="rotate(72)"/>
+        <use href="#petalo" transform="rotate(144)"/>
+        <use href="#petalo" transform="rotate(216)"/>
+        <use href="#petalo" transform="rotate(288)"/>
+      </g>
+      <g id="centro">
+        <circle r="9" fill="#ffd9a0"/>
+        <circle r="4" fill="#b8742c"/>
+      </g>
+      <g id="flor-roja">
+        <use href="#corola" fill="url(#rojo)"/>
+        <use href="#corola" fill="url(#rojo)" transform="rotate(36) scale(.62)" stroke="#ff8fa3" stroke-width="1"/>
+        <use href="#centro"/>
+      </g>
+      <g id="flor-azul">
+        <use href="#corola" fill="url(#azul)"/>
+        <use href="#corola" fill="url(#azul)" transform="rotate(36) scale(.62)" stroke="#a9c0ff" stroke-width="1"/>
+        <use href="#centro"/>
+      </g>
+      <path id="hoja" d="M0 0C18-22 48-22 66 0C48 22 18 22 0 0Z"/>
+    </defs>
+  </svg>
+
+  <canvas id="escena" aria-hidden="true"></canvas>
+
+  <div class="petalos" aria-hidden="true">
+    <span style="--x:5%;--d:9s;--r:-0s;--t:10px"></span>
+    <span style="--x:42%;--d:14s;--r:-6s;--t:13px"></span>
+    <span style="--x:79%;--d:11s;--r:-12s;--t:16px"></span>
+    <span style="--x:19%;--d:16s;--r:-1s;--t:10px"></span>
+    <span style="--x:56%;--d:13s;--r:-7s;--t:13px"></span>
+    <span style="--x:93%;--d:10s;--r:-13s;--t:16px"></span>
+    <span style="--x:33%;--d:15s;--r:-2s;--t:10px"></span>
+    <span style="--x:70%;--d:12s;--r:-8s;--t:13px"></span>
+    <span style="--x:10%;--d:9s;--r:-14s;--t:16px"></span>
+    <span style="--x:47%;--d:14s;--r:-3s;--t:10px"></span>
+    <span style="--x:84%;--d:11s;--r:-9s;--t:13px"></span>
+    <span style="--x:24%;--d:16s;--r:-15s;--t:16px"></span>
+    <span style="--x:61%;--d:13s;--r:-4s;--t:10px"></span>
+    <span style="--x:1%;--d:10s;--r:-10s;--t:13px"></span>
+    <span style="--x:38%;--d:15s;--r:-16s;--t:16px"></span>
+    <span style="--x:75%;--d:12s;--r:-5s;--t:10px"></span>
+  </div>
+
+  <button id="mover" class="mover" type="button" hidden>Activar movimiento</button>
+
+  <section id="portada" class="portada">
+    <p class="titulo">Para ti</p>
+    <button id="abrir" class="sobre" type="button" aria-label="Abrir la carta">
+      <span class="sobre__papel"></span>
+      <span class="sobre__frente"></span>
+      <span class="sobre__solapa"></span>
+      <span class="sobre__sello">♥</span>
+    </button>
+    <p class="portada__texto">Toca el sobre para abrir</p>
+  </section>
+
+  <main id="contenido" class="contenido">
+    <article class="carta">
+      <header class="carta__encabezado">
+        <div class="guirnalda" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span></div>
+        <svg class="ramo" viewBox="0 0 600 190" aria-hidden="true">
+          <g fill="#1f4d46">
+            <use href="#hoja" transform="translate(250 115) rotate(165) scale(1.5)"/>
+            <use href="#hoja" transform="translate(350 115) rotate(15) scale(1.5)"/>
+            <use href="#hoja" transform="translate(205 100) rotate(205)"/>
+            <use href="#hoja" transform="translate(395 100) rotate(-25)"/>
+            <use href="#hoja" transform="translate(300 120) rotate(100)"/>
+          </g>
+          <g fill="none" stroke="#2f6b5f" stroke-width="2" stroke-linecap="round">
+            <path d="M200 110C150 150 100 120 55 135"/>
+            <path d="M400 110C450 150 500 120 545 135"/>
+          </g>
+          <g class="mece"><use href="#flor-azul" transform="translate(190 105) scale(.85) rotate(-18)"/></g>
+          <g class="mece"><use href="#flor-roja" transform="translate(410 105) scale(.85) rotate(18)"/></g>
+          <g class="mece"><use href="#flor-roja" transform="translate(245 80) scale(1.05) rotate(10)"/></g>
+          <g class="mece"><use href="#flor-azul" transform="translate(355 80) scale(1.05) rotate(-10)"/></g>
+          <g class="mece"><use href="#flor-roja" transform="translate(300 105) scale(1.35)"/></g>
+          <g class="mece"><use href="#flor-azul" transform="translate(120 125) scale(.45)"/></g>
+          <g class="mece"><use href="#flor-roja" transform="translate(480 125) scale(.45)"/></g>
+          <g class="mece"><use href="#flor-roja" transform="translate(60 135) scale(.28)"/></g>
+          <g class="mece"><use href="#flor-azul" transform="translate(540 135) scale(.28)"/></g>
+        </svg>
+        <h1 id="saludo" tabindex="-1">Para ti la persona que más amo en este mundo:</h1>
+      </header>
+
+      <iframe class="reproductor"
+        src="https://open.spotify.com/embed/track/10licvPhluZ3nt8XNV4VU1"
+        title="Canción para ti"
+        height="152"
+        allow="encrypted-media"
+        loading="lazy"></iframe>
+
+      <div class="carta__cuerpo">
+        <p class="revelar">Me siento escribiéndote esto con los ojos llenos de lágrimas y el corazón apretado porque no sé de qué otra forma hacerte entender lo que siento ahora. Sé que estamos peleados y sé que esta vez la culpa fue mía por completo. No hay un solo segundo en el que no me arrepienta de lo que hice. No tengo excusas y no voy a buscar razones para justificarme. Me equivoqué y fallé. Lastimé a la persona que más amo y eso me está matando por dentro.</p>
+
+        <p class="revelar">Han pasado tres años desde que empezamos esta historia. Tres años en los que crecimos juntos y reímos hasta que nos dolió el estómago. Superamos obstáculos y compartimos sueños, miedos, días grises y días llenos de sol. En estos tres años te convertiste en mi refugio y en mi persona favorita. Eres el motivo por el que sonrío antes de dormir y al despertar. Esos tres años no son solo un número para mí. Son recuerdos, promesas y todo lo que soñamos ser juntos. La sola idea de que todo eso termine por mi culpa me parte el alma.</p>
+
+        <p class="revelar">No quiero que se acabe así. No quiero dejar atrás todo lo que construimos y vivimos por un error que cometí. No me importa lo difícil que sea. Estoy dispuesto a hacer lo que sea y a cambiar lo que tenga que cambiar. Quiero demostrarte con hechos y no solo con palabras que esto significa todo para mí. Tú no eres solo alguien con quien estoy. Eres mi persona, mi compañero, mi mejor amigo y el amor de mi vida. Perderte sería perder una parte de mí.</p>
+
+        <p class="revelar">Con la Navidad tan cerca todo se siente distinto. Las luces ya no brillan igual y los días se sienten más largos. Cada vez que pienso que esta Navidad puede ser la primera en tres años sin ti se me hace un nudo en la garganta. No quiero imaginar las cenas sin tu risa ni abrir regalos sin tu mano junto a la mía. Tampoco quiero mirar el cielo en Nochebuena y no verte a mi lado. La Navidad no son fechas ni regalos. Es estar con quien amamos y para mí esa persona eres tú. No quiero pasar estas fiestas sintiendo tu ausencia y sabiendo que fue mi error que no estemos juntos.</p>
+
+        <p class="revelar">Te pido perdón no porque sea fácil decirlo sino porque de verdad me duele haberte lastimado. Te pido perdón desde lo más profundo. Sé que confiar toma tiempo y que recuperarlo no pasa de un día para otro. No te pido que me perdones en este instante. Solo te pido que recuerdes lo que somos y lo que significamos el uno para el otro. Dame la oportunidad de demostrarte que puedo ser mejor y que valoro lo nuestro más que a nada en este mundo.</p>
+
+        <p class="revelar">Eres lo más bonito que me ha pasado en la vida. Solo espero que recuerdes todo lo que vivimos juntos y que sepas que aquí sigo. Voy a cuidar lo que sentimos y a amarte incluso desde lejos porque mi corazón no sabe dejar de elegirte ni siquiera ahora que estamos así.</p>
+
+        <p class="revelar carta__firma">Con todo mi amor, mi arrepentimiento y mi esperanza,</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
